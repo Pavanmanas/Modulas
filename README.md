@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Modulas — AI Infrastructure Incident Response & Simulation Agent
 
 **Modulas** is an AI-company-centric incident triage, pre-execution simulation, and runbook-learning agent backed by **Hindsight** persistent memory (`retain`, `recall`, `reflect`). Built for LLM inference clusters, agent routers, RAG vector indices, model/prompt canaries, and async embedding pipelines, Modulas simulates candidate fixes under load before you act and outputs a concrete, step-by-step **Solution to Perform**.
@@ -53,3 +54,7 @@ docker compose up --build
 | `GEMINI_API_KEY` | Optional Google Gemini key used if `GROQ_API_KEY` is not set. | *(blank = deterministic text)* |
 
 For full API, simulation, and option documentation, see [DOCS.md](DOCS.md).
+=======
+# Modulas
+An Incidence Response Agent with interactive UI.
+>>>>>>> fe097155f51b59c63ce6072f510b1bd5c50da8d7
