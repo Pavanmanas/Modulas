@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modulas-ai-agent"
+version = "0.3.0"
+description = "Modulas: AI Infrastructure Incident Response & Simulation Agent powered by Hindsight memory."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+hindsight = [
+    "hindsight-client>=0.1.0",
+]
+llm = [
+    "google-genai>=1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["hindsight_agent*", "api*"]
+
+[tool.setuptools.package-data]
+api = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

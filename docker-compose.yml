@@ -1,0 +1,31 @@
+services:
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight:latest
+    ports:
+      - "8888:8888"
+      - "9999:9999"
+    environment:
+      - HINDSIGHT_API_LLM_API_KEY=${GROQ_API_KEY:-${GEMINI_API_KEY:-}}
+    volumes:
+      - hindsight_data:/home/hindsight/.pg0
+
+  modulas:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HINDSIGHT_API_URL=http://hindsight:8888
+      - HINDSIGHT_API_KEY=${HINDSIGHT_API_KEY:-}
+      - HINDSIGHT_BANK_ID=${HINDSIGHT_BANK_ID:-modulas-ai-prod}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GROQ_MODEL=${GROQ_MODEL:-openai/gpt-oss-120b}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - modulas_data:/app/data
+    depends_on:
+      - hindsight
+
+volumes:
+  hindsight_data:
+  modulas_data:

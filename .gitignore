@@ -1,0 +1,17 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Environment & local runtime data
+.env
+data/*.json
+
+# IDE
+.idea/
+.vscode/

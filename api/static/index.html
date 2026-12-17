@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulas — Incident Response &amp; Simulation Console</title>
+  <style>
+    :root {
+      --color-primary: 144 63 0;
+      --color-on-primary: 255 255 255;
+      --color-primary-container: 180 83 9;
+      --color-on-primary-container: 255 241 235;
+      --color-secondary: 0 109 48;
+      --color-on-secondary: 255 255 255;
+      --color-secondary-container: 146 245 164;
+      --color-on-secondary-container: 0 71 29;
+      --color-tertiary: 0 89 152;
+      --color-on-tertiary: 255 255 255;
+      --color-tertiary-container: 210 228 255;
+      --color-on-tertiary-container: 0 50 89;
+      --color-warning: 143 78 0;
+      --color-on-warning: 255 255 255;
+      --color-warning-container: 255 237 213;
+      --color-on-warning-container: 107 56 0;
+      --color-error: 186 26 26;
+      --color-on-error: 255 255 255;
+      --color-error-container: 255 218 214;
+      --color-on-error-container: 147 0 10;
+      --color-background: 251 249 246;
+      --color-on-background: 27 28 26;
+      --color-surface: 251 249 246;
+      --color-surface-dim: 219 218 215;
+      --color-surface-bright: 251 249 246;
+      --color-surface-container-lowest: 255 255 255;
+      --color-surface-container-low: 245 243 240;
+      --color-surface-container: 239 238 235;
+      --color-surface-container-high: 234 232 229;
+      --color-surface-container-highest: 228 226 223;
+      --color-on-surface: 27 28 26;
+      --color-surface-variant: 242 236 230;
+      --color-on-surface-variant: 86 67 56;
+      --color-outline: 137 114 103;
+      --color-outline-variant: 216 207 200;
+      --color-inverse-surface: 48 49 47;
+      --color-inverse-on-surface: 242 240 237;
+      --color-inverse-primary: 255 182 142;
+      --chart-grid: #D8CFC8;
+      --chart-axis: #564338;
+      --chart-base: #897267;
+      --chart-mem: #006D30;
+    }
+
+    html.dark {
+      --color-primary: 255 182 142;
+      --color-on-primary: 83 34 0;
+      --color-primary-container: 223 115 45;
+      --color-on-primary-container: 51 18 0;
+      --color-secondary: 121 219 141;
+      --color-on-secondary: 0 57 22;
+      --color-secondary-container: 0 83 35;
+      --color-on-secondary-container: 197 255 202;
+      --color-tertiary: 159 202 255;
+      --color-on-tertiary: 0 50 89;
+      --color-tertiary-container: 0 73 126;
+      --color-on-tertiary-container: 210 228 255;
+      --color-warning: 255 182 142;
+      --color-on-warning: 83 34 0;
+      --color-warning-container: 92 50 0;
+      --color-on-warning-container: 255 219 202;
+      --color-error: 255 180 171;
+      --color-on-error: 105 0 5;
+      --color-error-container: 147 0 10;
+      --color-on-error-container: 255 218 214;
+      --color-background: 19 20 18;
+      --color-on-background: 228 226 223;
+      --color-surface: 19 20 18;
+      --color-surface-dim: 19 20 18;
+      --color-surface-bright: 57 57 56;
+      --color-surface-container-lowest: 14 14 13;
+      --color-surface-container-low: 27 28 26;
+      --color-surface-container: 31 32 30;
+      --color-surface-container-high: 42 42 40;
+      --color-surface-container-highest: 52 53 51;
+      --color-on-surface: 228 226 223;
+      --color-surface-variant: 48 49 47;
+      --color-on-surface-variant: 221 193 179;
+      --color-outline: 164 140 127;
+      --color-outline-variant: 86 67 56;
+      --color-inverse-surface: 228 226 223;
+      --color-inverse-on-surface: 48 49 47;
+      --color-inverse-primary: 155 69 0;
+      --chart-grid: #564338;
+      --chart-axis: #DDC1B3;
+      --chart-base: #A48C7F;
+      --chart-mem: #79DB8D;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    select, input, textarea { color-scheme: light; }
+    html.dark select, html.dark input, html.dark textarea { color-scheme: dark; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': 'rgb(var(--color-primary) / <alpha-value>)',
+            'on-primary': 'rgb(var(--color-on-primary) / <alpha-value>)',
+            'primary-container': 'rgb(var(--color-primary-container) / <alpha-value>)',
+            'on-primary-container': 'rgb(var(--color-on-primary-container) / <alpha-value>)',
+            'secondary': 'rgb(var(--color-secondary) / <alpha-value>)',
+            'on-secondary': 'rgb(var(--color-on-secondary) / <alpha-value>)',
+            'secondary-container': 'rgb(var(--color-secondary-container) / <alpha-value>)',
+            'on-secondary-container': 'rgb(var(--color-on-secondary-container) / <alpha-value>)',
+            'tertiary': 'rgb(var(--color-tertiary) / <alpha-value>)',
+            'on-tertiary': 'rgb(var(--color-on-tertiary) / <alpha-value>)',
+            'tertiary-container': 'rgb(var(--color-tertiary-container) / <alpha-value>)',
+            'on-tertiary-container': 'rgb(var(--color-on-tertiary-container) / <alpha-value>)',
+            'warning': 'rgb(var(--color-warning) / <alpha-value>)',
+            'on-warning': 'rgb(var(--color-on-warning) / <alpha-value>)',
+            'warning-container': 'rgb(var(--color-warning-container) / <alpha-value>)',
+            'on-warning-container': 'rgb(var(--color-on-warning-container) / <alpha-value>)',
+            'error': 'rgb(var(--color-error) / <alpha-value>)',
+            'on-error': 'rgb(var(--color-on-error) / <alpha-value>)',
+            'error-container': 'rgb(var(--color-error-container) / <alpha-value>)',
+            'on-error-container': 'rgb(var(--color-on-error-container) / <alpha-value>)',
+            'background': 'rgb(var(--color-background) / <alpha-value>)',
+            'on-background': 'rgb(var(--color-on-background) / <alpha-value>)',
+            'surface': 'rgb(var(--color-surface) / <alpha-value>)',
+            'surface-dim': 'rgb(var(--color-surface-dim) / <alpha-value>)',
+            'surface-bright': 'rgb(var(--color-surface-bright) / <alpha-value>)',
+            'surface-container-lowest': 'rgb(var(--color-surface-container-lowest) / <alpha-value>)',
+            'surface-container-low': 'rgb(var(--color-surface-container-low) / <alpha-value>)',
+            'surface-container': 'rgb(var(--color-surface-container) / <alpha-value>)',
+            'surface-container-high': 'rgb(var(--color-surface-container-high) / <alpha-value>)',
+            'surface-container-highest': 'rgb(var(--color-surface-container-highest) / <alpha-value>)',
+            'on-surface': 'rgb(var(--color-on-surface) / <alpha-value>)',
+            'surface-variant': 'rgb(var(--color-surface-variant) / <alpha-value>)',
+            'on-surface-variant': 'rgb(var(--color-on-surface-variant) / <alpha-value>)',
+            'outline': 'rgb(var(--color-outline) / <alpha-value>)',
+            'outline-variant': 'rgb(var(--color-outline-variant) / <alpha-value>)',
+            'inverse-surface': 'rgb(var(--color-inverse-surface) / <alpha-value>)',
+            'inverse-on-surface': 'rgb(var(--color-inverse-on-surface) / <alpha-value>)',
+            'inverse-primary': 'rgb(var(--color-inverse-primary) / <alpha-value>)',
+          },
+          borderRadius: {
+            'sm': '2px',
+            'DEFAULT': '4px',
+            'md': '4px',
+            'lg': '6px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Geist"', 'sans-serif'],
+            'body': ['"Geist"', 'sans-serif'],
+            'label': ['"Geist"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '180ms',
+            'surface-exit': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('modulas-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Command Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg sm:px-gutter-xl flex flex-wrap xl:flex-nowrap items-center justify-between gap-gutter-md min-h-[64px]">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm py-gutter-sm shrink-0">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface tracking-tight">Modulas</span>
+              <span class="font-label text-label-md px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant">v2.0</span>
+            </div>
+            <p class="font-label text-label-md text-on-surface-variant hidden sm:block">AI Infra Incident Agent</p>
+          </div>
+        </div>
+
+        <!-- 5 Workflow Tabs -->
+        <nav aria-label="Modulas Workflows" class="flex items-center overflow-x-auto order-3 xl:order-2 w-full xl:w-auto border-t xl:border-t-0 border-outline-variant">
+          <div role="tablist" aria-label="Modulas Workflows" class="flex items-center gap-gutter-xs">
+            <button role="tab" id="tab-triage" aria-selected="true" aria-controls="panel-triage" tabindex="0" data-tab="triage" class="workflow-tab inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-md xl:py-gutter-lg border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">troubleshoot</span>
+              <span>Triage &amp; Solution</span>
+            </button>
+            <button role="tab" id="tab-simulation" aria-selected="false" aria-controls="panel-simulation" tabindex="-1" data-tab="simulation" class="workflow-tab inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-md xl:py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span>Run Simulation</span>
+            </button>
+            <button role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log" tabindex="-1" data-tab="log" class="workflow-tab inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-md xl:py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">post_add</span>
+              <span>Log Incident</span>
+            </button>
+            <button role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" tabindex="-1" data-tab="memory" class="workflow-tab inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-md xl:py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+              <span>Memory Bank</span>
+              <span id="nav-inc-count" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant tabular-nums">0</span>
+            </button>
+            <button role="tab" id="tab-runbooks" aria-selected="false" aria-controls="panel-runbooks" tabindex="-1" data-tab="runbooks" class="workflow-tab inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-md xl:py-gutter-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span>Runbook Updates</span>
+              <span id="nav-patch-count" class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant tabular-nums">0</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Hindsight Bank Status Pill + Theme Toggle -->
+        <div class="flex items-center gap-gutter-sm py-gutter-sm shrink-0 order-2 xl:order-3">
+          <div id="header-bank-pill" title="Active Hindsight memory bank and LLM diagnostics" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <span id="header-status-dot" class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" id="header-bank-status">connecting…</span>
+          </div>
+          <button id="btn-theme-toggle" type="button" aria-label="Toggle Light/Dark theme" title="Switch Light / Dark theme" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" hidden class="fixed bottom-gutter-xl right-gutter-xl z-40 max-w-md bg-inverse-surface text-inverse-on-surface border border-outline-variant rounded px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+      <span id="toast-icon" class="material-symbols-outlined text-[18px] text-inverse-primary" aria-hidden="true">check_circle</span>
+      <span id="toast-message" class="font-body text-body-sm">Action completed.</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl">
+
+      <!-- ===================================================================== -->
+      <!-- PANEL 1: TRIAGE & SOLUTION                                            -->
+      <!-- ===================================================================== -->
+      <section id="panel-triage" role="tabpanel" aria-labelledby="tab-triage" tabindex="0" class="flex flex-col gap-gutter-xl">
+
+        <!-- Band 1: Fault-Profile Preset Strip -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Fault Profile Presets</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Select a canonical AI outage to populate telemetry &amp; run pre-execution triage</span>
+            </div>
+          </div>
+          <div id="preset-strip" class="flex lg:grid lg:grid-cols-5 gap-gutter-md overflow-x-auto pb-gutter-xs lg:pb-0">
+            <!-- Populated dynamically from /api/simulations/profiles -->
+          </div>
+        </div>
+
+        <!-- Band 2: Alert Intake & Simulation Controls -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md text-on-surface">Alert Triage &amp; Pre-Execution Simulation</h1>
+              <p class="font-body text-body-sm text-on-surface-variant">Modulas recalls similar incidents from Hindsight memory, simulates fixes under load, and warns against past regressions.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input id="toggle-memory" type="checkbox" checked class="rounded-sm border-outline text-primary focus:ring-primary" />
+                <span class="font-label text-label-lg text-on-surface">Hindsight Memory</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input id="toggle-compare" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary" />
+                <span class="font-label text-label-lg text-on-surface">Compare Baseline</span>
+              </label>
+              <button id="btn-run-triage" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container hover:border-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg">Run Triage &amp; Simulate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+            <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">AI Service / Component *</span>
+              <input id="input-service" type="text" required value="vllm-inference-worker" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Alert Ticket ID</span>
+              <input id="input-ticket" type="text" placeholder="Auto-generated" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Alert Summary / Symptom *</span>
+              <input id="input-signature" type="text" required value="vllm-inference-worker p99 TTFT spike - GPU KV-cache saturated" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+
+            <!-- Traffic Stress Multiplier Slider -->
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Traffic Stress Multiplier</span>
+                <span id="multiplier-readout" class="font-mono text-mono-md text-primary tabular-nums font-semibold">1.5x</span>
+              </div>
+              <input id="input-multiplier" type="range" min="0.5" max="5.0" step="0.25" value="1.5" class="w-full accent-primary cursor-pointer mt-gutter-xs" />
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                <span>0.5x</span>
+                <span>1.5x burst</span>
+                <span>3.0x</span>
+                <span>5.0x</span>
+              </div>
+            </div>
+
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Telemetry Metrics (key=value)</span>
+              <input id="input-metrics" type="text" value="p99_latency_ms=3400, kv_cache_usage_pct=0.96, rps=420, error_rate=0.17" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Recent Error Logs (one per line)</span>
+              <textarea id="input-logs" rows="1" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">level=ERROR svc=vllm-inference-worker err=KV_CACHE_EXHAUSTED gpu_mem_pct=0.96 p99_ms=3400</textarea>
+            </label>
+
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Custom Candidate Actions (optional)</span>
+              <input id="input-candidates" type="text" placeholder="Comma-separated custom fixes to simulate" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Band 3: ActionableSolution & Pre-Execution Simulation Matrix -->
+        <div id="triage-output-container" class="flex flex-col gap-gutter-xl">
+          <!-- Populated dynamically from /api/triage -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PANEL 2: RUN SIMULATION                                               -->
+      <!-- ===================================================================== -->
+      <section id="panel-simulation" role="tabpanel" aria-labelledby="tab-simulation" tabindex="0" hidden class="flex flex-col gap-gutter-xl">
+        <!-- Part A: Single-Incident Stress Simulation -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Part A · Single-Incident Stress Simulation</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Select a canonical AI fault profile or edit parameters to stress-test remediations under surge load via <code class="font-mono text-mono-sm">/api/simulations/alert</code>.</p>
+            </div>
+            <button id="btn-run-alert-sim" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg">Run Stress Simulation</span>
+            </button>
+          </div>
+
+          <div id="sim-profile-pills" class="flex flex-wrap gap-gutter-sm"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+            <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">AI Service Name *</span>
+              <input id="sim-service" type="text" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+            <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Fault Symptom / Alert Signature *</span>
+              <input id="sim-signature" type="text" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Stress Multiplier</span>
+                <span id="sim-mult-readout" class="font-mono text-mono-md text-primary tabular-nums font-semibold">1.5x</span>
+              </div>
+              <input id="sim-mult" type="range" min="0.5" max="5.0" step="0.25" value="1.5" class="w-full accent-primary cursor-pointer mt-gutter-xs" />
+            </div>
+            <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Simulated Telemetry (key=value)</span>
+              <input id="sim-metrics" type="text" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </label>
+            <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Simulated Log Lines (one per line)</span>
+              <textarea id="sim-logs" rows="1" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </label>
+          </div>
+
+          <div id="sim-alert-output" class="flex flex-col gap-gutter-lg"></div>
+        </div>
+
+        <!-- Part B: AI Fleet Learning Simulation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Part B · AI Fleet Learning Simulation</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">
+                Simulate sequential AI infrastructure outages comparing Generic Baseline vs. Modulas Hindsight Memory ON.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between">
+                  <span class="font-label text-label-md text-on-surface">Sequential Outages</span>
+                  <span id="fleet-count-readout" class="font-mono text-mono-md text-primary tabular-nums">15 incidents</span>
+                </div>
+                <input id="input-fleet-count" type="range" min="5" max="40" step="1" value="15" class="w-full accent-primary cursor-pointer" />
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Deterministic Seed</span>
+                <input id="input-fleet-seed" type="number" value="42" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <button id="btn-run-fleet" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+                <span class="font-label text-label-lg">Run Fleet Simulation</span>
+              </button>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant">Simulated Fault Mix</span>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface">
+                <li class="flex justify-between"><span>vLLM KV-Cache Saturation</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span></li>
+                <li class="flex justify-between"><span>LLM 429 Token-Rate Storm</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span></li>
+                <li class="flex justify-between"><span>RAG Vector Index Stampede</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span></li>
+                <li class="flex justify-between"><span>Bad Model / Prompt Canary</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span></li>
+                <li class="flex justify-between"><span>Async Embedding Lag</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Baseline vs. Hindsight Memory Learning Curve</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Real Rubric Score, Rank, Traps Avoided &amp; MTTR reduction from <code class="font-mono text-mono-sm">/api/simulations/fleet</code>.</p>
+              </div>
+              <div class="flex items-center gap-gutter-lg font-label text-label-md">
+                <span class="inline-flex items-center gap-gutter-xs text-secondary"><span class="w-3 h-0.5 bg-secondary inline-block"></span>Modulas Memory ON</span>
+                <span class="inline-flex items-center gap-gutter-xs text-on-surface-variant"><span class="w-3 h-0.5 bg-outline inline-block"></span>Generic Baseline</span>
+              </div>
+            </div>
+
+            <div id="fleet-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md"></div>
+
+            <div id="fleet-chart-container" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md"></div>
+
+            <div id="fleet-table-container" class="w-full overflow-x-auto border border-outline-variant rounded"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PANEL 3: LOG INCIDENT                                                 -->
+      <!-- ===================================================================== -->
+      <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" tabindex="0" hidden class="flex flex-col gap-gutter-xl">
+        <div class="max-w-4xl bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Log Resolved Incident &amp; Fix Outcomes</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Retain production incident outcomes in Hindsight memory. Record both winning fixes and failed/regressed attempts; reusing an existing Incident ID updates that record in place.
+            </p>
+          </div>
+
+          <form id="form-log-incident" class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Incident ID (optional)</span>
+                <input id="log-id" type="text" placeholder="Auto-generate INC-..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">AI Service / Component *</span>
+                <input id="log-service" type="text" required value="vllm-inference-worker" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Alert Signature / Symptom *</span>
+                <input id="log-signature" type="text" required placeholder="e.g. vllm-inference-worker CUDA OOM on 32k prompt batch" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Confirmed Root Cause *</span>
+                <input id="log-root-cause" type="text" required placeholder="e.g. Unbounded 32k-context prompts exhausted paged KV-cache blocks" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Metrics Snapshot (optional, key=value)</span>
+                <input id="log-metrics" type="text" placeholder="p99_latency_ms=3400, kv_cache_usage_pct=0.96, rps=420" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Error Log Lines (optional, one per line)</span>
+                <textarea id="log-lines" rows="1" placeholder="level=ERROR svc=vllm-inference-worker err=KV_CACHE_EXHAUSTED" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              </label>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-on-surface">Fix Attempts &amp; Outcomes *</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Worked = resolved outage · Failed = did not stabilize · Regressed = worsened SLOs/OOM</p>
+                </div>
+                <button id="btn-add-attempt" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-md hover:border-primary transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span>Add Fix Attempt</span>
+                </button>
+              </div>
+              <div id="attempt-list" class="flex flex-col gap-gutter-md"></div>
+            </div>
+
+            <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                <span class="font-label text-label-lg">Retain in Hindsight Memory</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PANEL 4: MEMORY BANK                                                  -->
+      <!-- ===================================================================== -->
+      <section id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Hindsight Memory Bank</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Search stored AI infrastructure incidents, tags, root causes, and historical fix outcomes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+              <input id="memory-search" type="search" placeholder="Search service, alert, root cause, fix..." class="w-64 sm:w-72 rounded border border-outline-variant bg-surface-container-lowest pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+            <button id="btn-refresh-memory" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span class="font-label text-label-lg">Refresh</span>
+            </button>
+            <button id="btn-reset-memory" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-error text-error bg-surface-container-lowest hover:bg-error-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+              <span class="font-label text-label-lg">Reset Bank</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="memory-list" class="grid grid-cols-1 gap-gutter-md"></div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PANEL 5: RUNBOOK UPDATES                                              -->
+      <!-- ===================================================================== -->
+      <section id="panel-runbooks" role="tabpanel" aria-labelledby="tab-runbooks" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Runbook Updates via reflect()</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Synthesize RunbookPatch diffs whenever 2 or more similar incidents occur or a remediation fails repeatedly.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <input id="reflect-pattern" type="text" value="*" placeholder="Service or * for all" class="w-48 rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            <button id="btn-reflect" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+              <span class="font-label text-label-lg">Synthesize Runbooks</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="runbooks-list" class="grid grid-cols-1 gap-gutter-lg"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const FALLBACK_PROFILES = [
+        {
+          id: "vllm_kv_cache_saturation",
+          title: "vLLM GPU KV-Cache & VRAM Saturation",
+          description: "Long-context inference requests exhaust GPU KV-cache blocks, spiking TTFT.",
+          service: "vllm-inference-worker",
+          default_signature: "vllm-inference-worker p99 TTFT spike - GPU KV-cache saturated",
+          default_metrics: { p99_latency_ms: 3400, kv_cache_usage_pct: 0.96, rps: 420, error_rate: 0.17 },
+          default_logs: ["level=ERROR svc=vllm-inference-worker err=KV_CACHE_EXHAUSTED gpu_mem_pct=0.96 p99_ms=3400"]
+        }
+      ];
+
+      let faultProfiles = [];
+      let activeProfileId = null;
+      let activeSimProfileId = null;
+      let toastTimer = null;
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, isError = false) {
+        const banner = document.getElementById("toast-banner");
+        const icon = document.getElementById("toast-icon");
+        document.getElementById("toast-message").textContent = msg;
+        icon.textContent = isError ? "error" : "check_circle";
+        banner.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { banner.hidden = true; }, 4500);
+      }
+
+      function parseMetricsInput(raw) {
+        const out = {};
+        String(raw || "").split(/[,\n]+/).forEach((pair) => {
+          const idx = pair.indexOf("=");
+          if (idx === -1) return;
+          const k = pair.slice(0, idx).trim();
+          const v = Number(pair.slice(idx + 1).trim());
+          if (k && !Number.isNaN(v)) out[k] = v;
+        });
+        return out;
+      }
+
+      function parseLines(raw) {
+        return String(raw || "").split("\n").map((s) => s.trim()).filter(Boolean);
+      }
+
+      function formatMetrics(metricsObj) {
+        return Object.entries(metricsObj || {}).map(([k, v]) => `${k}=${v}`).join(", ");
+      }
+
+      const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8090" : "";
+
+      async function apiCall(path, options = {}) {
+        const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+        const res = await fetch(url, {
+          headers: { "Content-Type": "application/json" },
+          ...options
+        });
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.detail) detail = errJson.detail;
+          } catch (_) {}
+          throw new Error(detail);
+        }
+        return await res.json();
+      }
+
+      // Theme Toggle
+      function syncThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+        document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
+      }
+      document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("modulas-theme", isDark ? "dark" : "light"); } catch (_) {}
+        syncThemeIcon();
+        // Re-render fleet chart if present so SVG colors match theme CSS vars
+        if (window.__lastFleetReport) renderFleetReport(window.__lastFleetReport);
+      });
+      syncThemeIcon();
+
+      // Tab Switching
+      const tabs = document.querySelectorAll(".workflow-tab");
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      function activateTab(target) {
+        tabs.forEach((t) => {
+          const selected = t.getAttribute("data-tab") === target;
+          t.setAttribute("aria-selected", selected ? "true" : "false");
+          t.setAttribute("tabindex", selected ? "0" : "-1");
+          t.classList.toggle("border-primary", selected);
+          t.classList.toggle("text-primary", selected);
+          t.classList.toggle("border-transparent", !selected);
+          t.classList.toggle("text-on-surface-variant", !selected);
+        });
+        panels.forEach((p) => { p.hidden = p.id !== `panel-${target}`; });
+        if (target === "memory") loadMemoryBank();
+        if (target === "runbooks") loadRunbooks();
+      }
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => activateTab(tab.getAttribute("data-tab")));
+      });
+
+      // Health Status
+      async function refreshHealth() {
+        try {
+          const h = await apiCall("/api/health");
+          document.getElementById("nav-inc-count").textContent = h.incident_count ?? 0;
+          document.getElementById("nav-patch-count").textContent = h.runbook_patch_count ?? 0;
+          const llmTag = h.llm_available ? h.llm_provider : `${h.llm_provider} (deterministic)`;
+          document.getElementById("header-bank-status").textContent =
+            `${h.bank_id} · ${h.incident_count} incident${h.incident_count === 1 ? "" : "s"} · ${h.memory_backend} · ${llmTag}`;
+          document.getElementById("header-status-dot").className = "w-2 h-2 rounded-full bg-secondary shrink-0";
+        } catch (err) {
+          document.getElementById("header-bank-status").textContent = "backend offline";
+          document.getElementById("header-status-dot").className = "w-2 h-2 rounded-full bg-error shrink-0";
+        }
+      }
+
+      // Fault Profiles (Band 1 + Part A Simulation Pills)
+      async function loadFaultProfiles() {
+        try {
+          faultProfiles = await apiCall("/api/simulations/profiles");
+        } catch (_) {
+          faultProfiles = FALLBACK_PROFILES;
+        }
+        if (faultProfiles.length && !activeProfileId) {
+          activeProfileId = faultProfiles[0].id;
+          activeSimProfileId = faultProfiles[0].id;
+          applySimProfile(faultProfiles[0]);
+        }
+        renderPresetStrip();
+        renderSimProfilePills();
+      }
+
+      function renderPresetStrip() {
+        const strip = document.getElementById("preset-strip");
+        strip.innerHTML = faultProfiles.map((p) => {
+          const isActive = p.id === activeProfileId;
+          const p99 = p.default_metrics && p.default_metrics.p99_latency_ms ? `${Number(p.default_metrics.p99_latency_ms).toLocaleString()} ms` : "";
+          return `
+            <button type="button" data-profile-id="${esc(p.id)}" class="preset-card shrink-0 w-60 lg:w-auto text-left rounded p-gutter-md flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change border ${
+              isActive
+                ? "bg-surface-container-lowest border-primary"
+                : "bg-surface-container-low border-outline-variant hover:bg-surface-container-lowest hover:border-primary"
+            }">
+              <div class="flex items-center justify-between gap-gutter-xs w-full">
+                <span class="font-label text-label-md font-semibold text-on-surface line-clamp-1">${esc(p.title)}</span>
+                <span class="material-symbols-outlined text-[16px] shrink-0 ${isActive ? "text-primary" : "text-on-surface-variant"}" aria-hidden="true">bolt</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums truncate w-full">${esc(p.service)}${p99 ? ` · ${esc(p99)}` : ""}</span>
+            </button>
+          `;
+        }).join("");
+
+        strip.querySelectorAll(".preset-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const id = card.getAttribute("data-profile-id");
+            const profile = faultProfiles.find((x) => x.id === id);
+            if (!profile) return;
+            activeProfileId = id;
+            document.getElementById("input-service").value = profile.service;
+            document.getElementById("input-signature").value = profile.default_signature;
+            document.getElementById("input-metrics").value = formatMetrics(profile.default_metrics);
+            document.getElementById("input-logs").value = (profile.default_logs || []).join("\n");
+            document.getElementById("input-ticket").value = "";
+            renderPresetStrip();
+            runTriage();
+          });
+        });
+      }
+
+      function applySimProfile(profile) {
+        if (!profile) return;
+        document.getElementById("sim-service").value = profile.service;
+        document.getElementById("sim-signature").value = profile.default_signature;
+        document.getElementById("sim-metrics").value = formatMetrics(profile.default_metrics);
+        document.getElementById("sim-logs").value = (profile.default_logs || []).join("\n");
+      }
+
+      function renderSimProfilePills() {
+        const box = document.getElementById("sim-profile-pills");
+        box.innerHTML = faultProfiles.map((p) => {
+          const active = p.id === activeSimProfileId;
+          return `
+            <button type="button" data-sim-profile="${esc(p.id)}" title="${esc(p.description || "")}" class="sim-pill px-gutter-md py-gutter-xs rounded-full border font-label text-label-md transition-colors duration-state-change ${
+              active
+                ? "bg-primary text-on-primary border-primary"
+                : "bg-surface-container-low text-on-surface border-outline-variant hover:border-primary"
+            }">${esc(p.title)}</button>
+          `;
+        }).join("");
+        box.querySelectorAll(".sim-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-sim-profile");
+            const profile = faultProfiles.find((x) => x.id === id);
+            if (!profile) return;
+            activeSimProfileId = id;
+            applySimProfile(profile);
+            renderSimProfilePills();
+          });
+        });
+      }
+
+      // Render TriageResult / ActionableSolution from Real Backend
+      function riskBadgeClass(risk) {
+        if (risk === "LOW") return "bg-secondary-container text-on-secondary-container";
+        if (risk === "MEDIUM") return "bg-warning-container text-on-warning-container";
+        return "bg-error-container text-on-error-container";
+      }
+
+      function renderSingleResult(result, label, allowOutcomes) {
+        if (!result) return "";
+        const sol = result.solution;
+        const rankedByAction = new Map((result.recommended_fixes || []).map((rf) => [rf.action, rf]));
+        const topFix = (result.recommended_fixes && result.recommended_fixes[0]) || null;
+        const topScore = topFix ? topFix.fix_score.toFixed(2) : "—";
+
+        const simRows = (sol && sol.simulations ? sol.simulations : []).map((s) => {
+          const rf = rankedByAction.get(s.action);
+          const breakdown = rf && result.memory_enabled
+            ? `<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Sim ${rf.similarity.toFixed(2)} · Succ ${rf.success_rate.toFixed(2)} · FailPen ${rf.failure_penalty.toFixed(2)} · Ctx ${rf.context_match.toFixed(2)}</span>`
+            : "";
+          const warnHtml = rf && rf.failure_warning
+            ? `<div class="font-body text-body-sm text-error mt-gutter-xs">${esc(rf.failure_warning.previous_outcome.toUpperCase())} ${rf.failure_warning.occurrences}x (load ${(rf.failure_warning.context_similarity * 100).toFixed(0)}%): ${esc(rf.failure_warning.reason)}</div>`
+            : "";
+          const demotedTag = rf && rf.demoted
+            ? `<span class="ml-gutter-xs px-gutter-xs py-0.5 rounded-sm bg-error-container text-on-error-container font-label text-label-sm">DEMOTED</span>`
+            : "";
+          const rowOutcomeBtns = allowOutcomes ? `
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-row-outcome="worked" data-alert-id="${esc(result.alert_id)}" data-action="${esc(s.action)}" class="row-outcome-btn px-gutter-sm py-0.5 rounded-sm border border-secondary text-secondary hover:bg-secondary-container/40 font-label text-label-sm">Worked</button>
+              <button type="button" data-row-outcome="failed" data-alert-id="${esc(result.alert_id)}" data-action="${esc(s.action)}" class="row-outcome-btn px-gutter-sm py-0.5 rounded-sm border border-warning text-warning hover:bg-warning-container/40 font-label text-label-sm">Failed</button>
+              <button type="button" data-row-outcome="regressed" data-alert-id="${esc(result.alert_id)}" data-action="${esc(s.action)}" class="row-outcome-btn px-gutter-sm py-0.5 rounded-sm border border-error text-error hover:bg-error-container/40 font-label text-label-sm">Regressed</button>
+            </div>` : "";
+
+          return `
+            <tr class="hover:bg-surface-container-low/60">
+              <td class="px-gutter-lg py-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="font-body text-body-md text-on-surface font-medium">${esc(s.action)}${demotedTag}</div>
+                  ${breakdown}
+                  ${warnHtml}
+                </div>
+              </td>
+              <td class="px-gutter-lg py-gutter-md">
+                <span class="font-mono text-mono-md font-semibold tabular-nums ${s.fix_score >= 0.7 ? "text-secondary" : s.fix_score < 0 ? "text-error" : "text-on-surface"}">${s.fix_score >= 0 ? "+" : ""}${s.fix_score.toFixed(2)}</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md">
+                <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm ${riskBadgeClass(s.regression_risk)}">${esc(s.regression_risk)}</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">${Math.round(s.predicted_p99_ms).toLocaleString()} ms</td>
+              <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">${(s.predicted_error_rate * 100).toFixed(1)}%</td>
+              <td class="px-gutter-lg py-gutter-md">
+                <span class="font-label text-label-md font-semibold ${s.stress_1_5x_safe ? "text-secondary" : "text-error"}">${s.stress_1_5x_safe ? "SAFE" : "UNSAFE"}</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">${Math.round(s.estimated_recovery_sec)} s</td>
+              ${allowOutcomes ? `<td class="px-gutter-lg py-gutter-md">${rowOutcomeBtns}</td>` : ""}
+            </tr>
+          `;
+        }).join("");
+
+        const trapsHtml = result.memory_enabled
+          ? ((result.failure_warnings && result.failure_warnings.length)
+              ? result.failure_warnings.map((fw) => `
+                  <div class="bg-surface-container-lowest border border-error/30 rounded-sm p-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span class="font-label text-label-md font-semibold text-error">${esc(fw.previous_outcome.toUpperCase())} (${fw.occurrences}x)</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Ctx ${(fw.context_similarity * 100).toFixed(0)}%</span>
+                    </div>
+                    <div class="font-medium text-on-surface mt-gutter-xs">${esc(fw.fix_action)}</div>
+                    <div class="text-on-surface-variant mt-gutter-xs">${esc(fw.reason)}</div>
+                  </div>
+                `).join("")
+              : (sol && sol.do_not_run && sol.do_not_run.length)
+                ? sol.do_not_run.map((d) => `<div class="bg-surface-container-lowest border border-error/30 rounded-sm p-gutter-sm text-on-surface">${esc(d)}</div>`).join("")
+                : `<p class="text-on-surface-variant">No historical regression traps triggered for this signature.</p>`)
+          : `<p class="text-on-surface-variant">Enable Hindsight Memory to surface past FAILED / REGRESSED traps.</p>`;
+
+        const matchedBadges = (result.matched_incident_ids || []).length
+          ? `<div class="flex flex-wrap items-center gap-gutter-xs mt-gutter-xs">
+               <span class="font-label text-label-sm text-on-surface-variant">Matched Memory:</span>
+               ${result.matched_incident_ids.map((id) => `<span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface">${esc(id)}</span>`).join("")}
+             </div>`
+          : "";
+
+        return `
+          <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs max-w-3xl">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-label text-label-md uppercase tracking-wider ${result.memory_enabled ? "text-secondary" : "text-warning"}">
+                    ${esc(label || (result.memory_enabled ? "Recommended Solution to Perform (Hindsight Verified)" : "Generic Baseline Suggestion (Memory OFF)"))}
+                  </span>
+                  <span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">Alert ${esc(result.alert_id)}</span>
+                  ${sol ? `<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Load: ${sol.traffic_multiplier.toFixed(2)}x</span>` : ""}
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface">${esc(sol ? sol.recommended_action : "No solution generated")}</h2>
+                ${result.suspected_root_cause ? `<p class="font-body text-body-sm text-on-surface-variant"><strong>Suspected Root Cause:</strong> ${esc(result.suspected_root_cause)}</p>` : ""}
+                <p class="font-body text-body-sm text-on-surface-variant">${esc(result.summary)}</p>
+                ${matchedBadges}
+              </div>
+
+              ${sol ? `
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-right">
+                    <div class="font-label text-label-md text-on-surface-variant">Confidence</div>
+                    <div class="font-mono text-mono-md font-semibold text-on-surface tabular-nums">${Math.round(sol.confidence_pct)}%</div>
+                  </div>
+                  <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-right">
+                    <div class="font-label text-label-md text-on-surface-variant">FixScore</div>
+                    <div class="font-mono text-mono-md font-semibold text-secondary tabular-nums">${topScore}</div>
+                  </div>
+                  <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-right">
+                    <div class="font-label text-label-md text-on-surface-variant">Est. Recovery</div>
+                    <div class="font-mono text-mono-md font-semibold text-on-surface tabular-nums">${Math.round(sol.estimated_recovery_sec)} s</div>
+                  </div>
+                </div>
+              ` : ""}
+            </header>
+
+            ${sol ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+                <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">fact_check</span>
+                    <h3 class="font-title text-title-md">Pre-Checks</h3>
+                  </div>
+                  <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface">
+                    ${sol.prechecks.map((item) => `<li class="flex items-start gap-gutter-xs"><span class="font-mono text-primary">•</span><span>${esc(item)}</span></li>`).join("")}
+                  </ul>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">terminal</span>
+                    <h3 class="font-title text-title-md">Step-by-Step Solution</h3>
+                  </div>
+                  <ol class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface">
+                    ${sol.execution_steps.map((item, idx) => `<li class="flex items-start gap-gutter-xs"><span class="font-mono text-primary tabular-nums">${idx + 1}.</span><span>${esc(item)}</span></li>`).join("")}
+                  </ol>
+                </div>
+
+                <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">verified</span>
+                    <h3 class="font-title text-title-md">Verify Recovery</h3>
+                  </div>
+                  <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface">
+                    ${sol.verification_checks.map((item) => `<li class="flex items-start gap-gutter-xs"><span class="font-mono text-secondary">✓</span><span>${esc(item)}</span></li>`).join("")}
+                  </ul>
+                </div>
+
+                <div class="bg-error-container/40 border border-error/40 rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-error-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                    <h3 class="font-title text-title-md">Do Not Run &amp; Rollback</h3>
+                  </div>
+                  <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
+                    ${trapsHtml}
+                    <div class="pt-gutter-xs border-t border-outline-variant text-on-surface">
+                      <span class="font-label text-label-md font-semibold">Rollback:</span> ${esc(sol.rollback_plan)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+
+            ${allowOutcomes && sol ? `
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant">Record execution outcome for <strong>${esc(sol.recommended_action)}</strong> to update Hindsight memory:</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" data-outcome="worked" data-alert-id="${esc(result.alert_id)}" data-action="${esc(sol.recommended_action)}" class="quick-outcome-btn px-gutter-md py-gutter-xs rounded border border-secondary text-secondary bg-surface-container-lowest hover:bg-secondary-container/40 font-label text-label-md transition-colors">Mark Worked</button>
+                  <button type="button" data-outcome="failed" data-alert-id="${esc(result.alert_id)}" data-action="${esc(sol.recommended_action)}" class="quick-outcome-btn px-gutter-md py-gutter-xs rounded border border-warning text-warning bg-surface-container-lowest hover:bg-warning-container/50 font-label text-label-md transition-colors">Mark Failed</button>
+                  <button type="button" data-outcome="regressed" data-alert-id="${esc(result.alert_id)}" data-action="${esc(sol.recommended_action)}" class="quick-outcome-btn px-gutter-md py-gutter-xs rounded border border-error text-error bg-surface-container-lowest hover:bg-error-container/50 font-label text-label-md transition-colors">Mark Regressed</button>
+                </div>
+              </footer>
+            ` : ""}
+          </article>
+
+          ${sol && sol.simulations && sol.simulations.length ? `
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">Pre-Execution Simulation Matrix (${sol.traffic_multiplier.toFixed(2)}x Load)</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant">FixScore = 0.45·Sim + 0.35·Succ - 0.40·FailPen + 0.20·Ctx</span>
+              </div>
+              <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-low border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Candidate Action</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">FixScore</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Risk</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Pred. p99</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Pred. Err</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">1.5x Burst</th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Est. Recovery</th>
+                      ${allowOutcomes ? `<th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">Log Outcome</th>` : ""}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    ${simRows}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ""}
+
+          ${allowOutcomes ? `
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="font-label text-label-lg text-on-surface">Performed a different fix? Record custom outcome for ${esc(result.alert_id)}</div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+                <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Action Performed *</span>
+                  <input type="text" class="custom-outcome-action w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface" placeholder="Exact remediation action" />
+                </label>
+                <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Outcome *</span>
+                  <select class="custom-outcome-status w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                    <option value="worked">Worked (resolved)</option>
+                    <option value="failed">Failed (did not help)</option>
+                    <option value="regressed">Regressed (made it worse)</option>
+                  </select>
+                </label>
+                <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Reason *</span>
+                  <input type="text" class="custom-outcome-reason w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface" placeholder="Why it worked or failed" />
+                </label>
+                <div class="md:col-span-2">
+                  <button type="button" data-alert-id="${esc(result.alert_id)}" class="custom-outcome-submit w-full px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">Save Outcome</button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      function renderComparisonResponse(containerEl, data, rerunCallback) {
+        const primary = data.memory_on;
+        const baseline = data.memory_off;
+        let compareBanner = "";
+        if (baseline && primary) {
+          const pFix = primary.solution ? primary.solution.recommended_action : "—";
+          const bFix = baseline.solution ? baseline.solution.recommended_action : "—";
+          const pScore = primary.recommended_fixes[0] ? primary.recommended_fixes[0].fix_score.toFixed(2) : "—";
+          const bScore = baseline.recommended_fixes[0] ? baseline.recommended_fixes[0].fix_score.toFixed(2) : "—";
+          compareBanner = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="bg-surface-container-lowest border border-secondary rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-secondary uppercase">Modulas Hindsight Memory ON</span>
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums">FixScore ${pScore}</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">${esc(pFix)}</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Matched ${(primary.matched_incident_ids || []).length} historical incident(s); flagged ${(primary.failure_warnings || []).length} regression trap(s).</p>
+              </div>
+              <div class="bg-surface-container-low border border-error rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-error uppercase">Generic Baseline (Memory OFF)</span>
+                  <span class="font-mono text-mono-sm text-error tabular-nums">Prior ${bScore}</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">${esc(bFix)}</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Generic troubleshooting sequence with zero failure-penalty awareness.</p>
+              </div>
+            </div>
+          `;
+        }
+
+        const primaryHtml = renderSingleResult(
+          primary,
+          primary.memory_enabled ? "Modulas Recommended Solution (Hindsight Memory ON)" : "Generic Baseline (Memory OFF)",
+          true
+        );
+        const baselineHtml = baseline
+          ? `<div class="border-t border-outline-variant pt-gutter-xl">${renderSingleResult(baseline, "Generic Baseline Comparison (Memory OFF)", false)}</div>`
+          : "";
+
+        containerEl.innerHTML = `${compareBanner}${primaryHtml}${baselineHtml}`;
+        wireOutcomeHandlers(containerEl, rerunCallback);
+      }
+
+      function wireOutcomeHandlers(containerEl, rerunCallback) {
+        containerEl.querySelectorAll(".quick-outcome-btn, .row-outcome-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const alertId = btn.getAttribute("data-alert-id");
+            const action = btn.getAttribute("data-action");
+            const outcome = btn.getAttribute("data-outcome") || btn.getAttribute("data-row-outcome");
+            const reasonInput = window.prompt(`Briefly explain why "${action}" ${outcome}:`, "");
+            if (reasonInput === null) return;
+            const reason = reasonInput.trim() || `Marked as ${outcome} by operator.`;
+            try {
+              await apiCall("/api/outcomes", {
+                method: "POST",
+                body: JSON.stringify({ alert_id: alertId, fix_action: action, outcome, reason })
+              });
+              showToast(`Saved ${outcome.toUpperCase()} for "${action}" (${alertId}) in Hindsight memory.`);
+              await refreshHealth();
+              if (typeof rerunCallback === "function") rerunCallback();
+            } catch (err) {
+              showToast(`Failed to record outcome: ${err.message}`, true);
+            }
+          });
+        });
+
+        containerEl.querySelectorAll(".custom-outcome-submit").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const box = btn.closest("div.bg-surface-container-low");
+            const alertId = btn.getAttribute("data-alert-id");
+            const action = box.querySelector(".custom-outcome-action").value.trim();
+            const outcome = box.querySelector(".custom-outcome-status").value;
+            const reason = box.querySelector(".custom-outcome-reason").value.trim();
+            if (!action || !reason) {
+              showToast("Enter both the action performed and the reason.", true);
+              return;
+            }
+            try {
+              await apiCall("/api/outcomes", {
+                method: "POST",
+                body: JSON.stringify({ alert_id: alertId, fix_action: action, outcome, reason })
+              });
+              showToast(`Saved custom fix "${action}" (${outcome.toUpperCase()}) into Hindsight memory.`);
+              await refreshHealth();
+              if (typeof rerunCallback === "function") rerunCallback();
+            } catch (err) {
+              showToast(`Failed to record custom outcome: ${err.message}`, true);
+            }
+          });
+        });
+      }
+
+      // Live Triage Call
+      async function runTriage(silent = false) {
+        const service = document.getElementById("input-service").value.trim();
+        const signature = document.getElementById("input-signature").value.trim();
+        if (!service || !signature) {
+          if (!silent) showToast("Please provide both AI Service and Alert Summary.", true);
+          return;
+        }
+        const candRaw = document.getElementById("input-candidates").value.trim();
+        const candidates = candRaw ? candRaw.split(",").map((s) => s.trim()).filter(Boolean) : null;
+        const payload = {
+          alert: {
+            id: document.getElementById("input-ticket").value.trim() || null,
+            service,
+            alert_signature: signature,
+            metrics: parseMetricsInput(document.getElementById("input-metrics").value),
+            synthetic_logs: parseLines(document.getElementById("input-logs").value),
+            candidate_actions: candidates
+          },
+          memory_enabled: document.getElementById("toggle-memory").checked,
+          compare: document.getElementById("toggle-compare").checked,
+          traffic_multiplier: parseFloat(document.getElementById("input-multiplier").value) || 1.0
+        };
+        try {
+          const data = await apiCall("/api/triage", { method: "POST", body: JSON.stringify(payload) });
+          renderComparisonResponse(document.getElementById("triage-output-container"), data, () => runTriage(true));
+          if (!silent) showToast(`Triage & simulation completed for ${service}.`);
+        } catch (err) {
+          showToast(`Triage failed: ${err.message}`, true);
+        }
+      }
+
+      // Single-Alert Simulation Call (/api/simulations/alert)
+      async function runAlertSim(silent = false) {
+        const service = document.getElementById("sim-service").value.trim();
+        const signature = document.getElementById("sim-signature").value.trim();
+        if (!service || !signature) {
+          if (!silent) showToast("Please provide both AI Service Name and Fault Symptom.", true);
+          return;
+        }
+        const payload = {
+          alert: {
+            service,
+            alert_signature: signature,
+            metrics: parseMetricsInput(document.getElementById("sim-metrics").value),
+            synthetic_logs: parseLines(document.getElementById("sim-logs").value)
+          },
+          memory_enabled: true,
+          compare: false,
+          traffic_multiplier: parseFloat(document.getElementById("sim-mult").value) || 1.5
+        };
+        try {
+          const data = await apiCall("/api/simulations/alert", { method: "POST", body: JSON.stringify(payload) });
+          renderComparisonResponse(document.getElementById("sim-alert-output"), data, () => runAlertSim(true));
+          if (!silent) showToast(`Stress simulation completed for ${service}.`);
+        } catch (err) {
+          showToast(`Stress simulation failed: ${err.message}`, true);
+        }
+      }
+
+      // Fleet Simulation Call (/api/simulations/fleet)
+      function renderFleetReport(r) {
+        window.__lastFleetReport = r;
+        const styles = getComputedStyle(document.documentElement);
+        const cGrid = styles.getPropertyValue("--chart-grid").trim() || "#D8CFC8";
+        const cAxis = styles.getPropertyValue("--chart-axis").trim() || "#564338";
+        const cBase = styles.getPropertyValue("--chart-base").trim() || "#897267";
+        const cMem = styles.getPropertyValue("--chart-mem").trim() || "#006D30";
+
+        document.getElementById("fleet-kpis").innerHTML = `
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div class="font-label text-label-md text-on-surface-variant">Avg Rubric Score</div>
+            <div class="font-headline text-headline-sm text-secondary tabular-nums">${r.avg_score_baseline} → ${r.avg_score_modulas}</div>
+            <div class="font-mono text-mono-sm text-on-surface-variant">Out of 100</div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div class="font-label text-label-md text-on-surface-variant">Avg Fix Rank</div>
+            <div class="font-headline text-headline-sm text-on-surface tabular-nums">${r.avg_rank_baseline} → ${r.avg_rank_modulas}</div>
+            <div class="font-mono text-mono-sm text-on-surface-variant">Lower is faster</div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div class="font-label text-label-md text-on-surface-variant">Traps Avoided</div>
+            <div class="font-headline text-headline-sm text-primary tabular-nums">${r.total_traps_avoided_baseline} → ${r.total_traps_avoided_modulas}</div>
+            <div class="font-mono text-mono-sm text-on-surface-variant">${(r.synthesized_patches || []).length} patches learned</div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div class="font-label text-label-md text-on-surface-variant">Avg MTTR Reduction</div>
+            <div class="font-headline text-headline-sm text-secondary tabular-nums">-${r.mttr_reduction_pct}%</div>
+            <div class="font-mono text-mono-sm text-on-surface-variant">${r.avg_mttr_baseline_sec}s → ${r.avg_mttr_modulas_sec}s</div>
+          </div>
+        `;
+
+        const steps = r.steps || [];
+        const n = steps.length;
+        const w = 720, h = 220, padL = 42, padR = 16, padT = 16, padB = 28;
+        const xScale = (i) => padL + (i / Math.max(1, n - 1)) * (w - padL - padR);
+        const yScale = (v) => padT + ((100 - v) / 100) * (h - padT - padB);
+
+        const memPath = steps.map((s, idx) => `${idx === 0 ? "M" : "L"}${xScale(idx).toFixed(1)},${yScale(s.score_modulas).toFixed(1)}`).join(" ");
+        const basePath = steps.map((s, idx) => `${idx === 0 ? "M" : "L"}${xScale(idx).toFixed(1)},${yScale(s.score_baseline).toFixed(1)}`).join(" ");
+
+        document.getElementById("fleet-chart-container").innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Fleet Learning Curve">
+            <line x1="${padL}" y1="${yScale(80)}" x2="${w - padR}" y2="${yScale(80)}" stroke="${cGrid}" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${yScale(50)}" x2="${w - padR}" y2="${yScale(50)}" stroke="${cGrid}" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${yScale(20)}" x2="${w - padR}" y2="${yScale(20)}" stroke="${cGrid}" stroke-dasharray="4 4" />
+            <text x="6" y="${yScale(80) + 4}" fill="${cAxis}" font-size="11" font-family="Geist Mono">80</text>
+            <text x="6" y="${yScale(50) + 4}" fill="${cAxis}" font-size="11" font-family="Geist Mono">50</text>
+            <text x="6" y="${yScale(20) + 4}" fill="${cAxis}" font-size="11" font-family="Geist Mono">20</text>
+            <path d="${basePath}" fill="none" stroke="${cBase}" stroke-width="2" stroke-dasharray="5 4" />
+            <path d="${memPath}" fill="none" stroke="${cMem}" stroke-width="2.5" />
+            ${steps.map((s, idx) => `<circle cx="${xScale(idx).toFixed(1)}" cy="${yScale(s.score_modulas).toFixed(1)}" r="3.5" fill="${cMem}"><title>#${s.incident_index} ${esc(s.service)}: ${s.score_modulas}</title></circle>`).join("")}
+            <text x="${padL}" y="${h - 6}" fill="${cAxis}" font-size="11" font-family="Geist Mono">Incident #1</text>
+            <text x="${w - padR - 78}" y="${h - 6}" fill="${cAxis}" font-size="11" font-family="Geist Mono">Incident #${n}</text>
+          </svg>
+        `;
+
+        document.getElementById("fleet-table-container").innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">#</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Service</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Rank (Base → Modulas)</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Traps Avoided</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">MTTR</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Score</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-mono text-mono-sm tabular-nums">
+              ${steps.map((s) => `
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-gutter-sm text-on-surface-variant">${s.incident_index}</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface font-medium">${esc(s.service)}</td>
+                  <td class="px-gutter-md py-gutter-sm">${s.rank_baseline} → <strong class="text-secondary">${s.rank_modulas}</strong></td>
+                  <td class="px-gutter-md py-gutter-sm">${s.traps_avoided_baseline} / <strong class="text-primary">${s.traps_avoided_modulas}</strong></td>
+                  <td class="px-gutter-md py-gutter-sm">${s.mttr_baseline_sec}s → <strong class="text-secondary">${s.mttr_modulas_sec}s</strong></td>
+                  <td class="px-gutter-md py-gutter-sm">${s.score_baseline} → <strong class="text-secondary">${s.score_modulas}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      async function runFleetSimulation(silent = false) {
+        const count = parseInt(document.getElementById("input-fleet-count").value, 10) || 15;
+        const seed = parseInt(document.getElementById("input-fleet-seed").value, 10) || 42;
+        document.getElementById("fleet-count-readout").textContent = `${count} incidents`;
+        try {
+          const report = await apiCall("/api/simulations/fleet", {
+            method: "POST",
+            body: JSON.stringify({ num_incidents: count, seed })
+          });
+          renderFleetReport(report);
+          if (!silent) showToast(`Completed AI Fleet Learning Simulation (${count} incidents).`);
+        } catch (err) {
+          showToast(`Fleet simulation failed: ${err.message}`, true);
+        }
+      }
+
+      // Log Incident: Multi-attempt builder
+      function addAttemptRow() {
+        const list = document.getElementById("attempt-list");
+        const row = document.createElement("div");
+        row.className = "attempt-row bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md";
+        row.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Remediation Action Tried *</span>
+              <input type="text" required class="att-action w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface" placeholder="e.g. Enable prefix caching, cap max_num_seqs" />
+            </label>
+            <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Outcome *</span>
+              <select class="att-outcome w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                <option value="worked">Worked — Resolved</option>
+                <option value="failed">Failed — Did not resolve</option>
+                <option value="regressed">Regressed — Worsened SLOs</option>
+              </select>
+            </label>
+            <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Apply Time (sec)</span>
+              <input type="number" min="0" value="120" class="att-time w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-end gap-gutter-md">
+            <label class="flex-1 min-w-[220px] flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Outcome Reason / Observation *</span>
+              <input type="text" required class="att-reason w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface" placeholder="Why this fix worked, failed, or regressed" />
+            </label>
+            <button type="button" class="remove-attempt-btn px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-error hover:text-error font-label text-label-md transition-colors">Remove</button>
+          </div>
+        `;
+        row.querySelector(".remove-attempt-btn").addEventListener("click", () => {
+          if (list.querySelectorAll(".attempt-row").length <= 1) {
+            showToast("At least one fix attempt row is required.", true);
+            return;
+          }
+          row.remove();
+        });
+        list.appendChild(row);
+      }
+
+      // Memory Bank
+      async function loadMemoryBank() {
+        const q = document.getElementById("memory-search").value.trim();
+        const url = q ? `/api/incidents?q=${encodeURIComponent(q)}` : "/api/incidents";
+        const list = document.getElementById("memory-list");
+        try {
+          const rows = await apiCall(url);
+          if (!rows.length) {
+            list.innerHTML = `
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl text-center">
+                <p class="font-body text-body-md text-on-surface-variant">No incidents match your query. Log a resolved incident or record triage outcomes to populate memory.</p>
+              </div>
+            `;
+            return;
+          }
+
+          list.innerHTML = rows.map((r) => {
+            const inc = r.incident || r;
+            const tags = r.tags || [];
+            const attemptsHtml = (inc.fix_attempts || []).map((a) => {
+              const cls = a.outcome === "worked"
+                ? "bg-secondary-container text-on-secondary-container"
+                : a.outcome === "failed"
+                ? "bg-warning-container text-on-warning-container"
+                : "bg-error-container text-on-error-container";
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm px-gutter-md py-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm uppercase ${cls}">${esc(a.outcome)}</span>
+                    <span class="font-body text-body-sm font-medium text-on-surface">${esc(a.action)}</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${esc(a.reason)} (${Math.round(a.time_to_apply_sec || 120)}s)</span>
+                </div>
+              `;
+            }).join("");
+
+            const tagsHtml = tags.length
+              ? `<div class="flex flex-wrap gap-gutter-xs mt-gutter-xs">${tags.map((t) => `<span class="font-mono text-mono-sm px-gutter-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">${esc(t)}</span>`).join("")}</div>`
+              : "";
+
+            return `
+              <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface border border-outline-variant">${esc(inc.id)}</span>
+                      <span class="font-mono text-mono-sm text-primary font-semibold">${esc(inc.service)}</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">${esc(inc.timestamp || "")}</span>
+                    </div>
+                    <h3 class="font-title text-title-md text-on-surface">${esc(inc.alert_signature)}</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Root cause: ${esc(inc.root_cause)}</p>
+                    ${tagsHtml}
+                  </div>
+                  <button type="button" data-delete-id="${esc(inc.id)}" aria-label="Delete ${esc(inc.id)}" class="delete-inc-btn inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-error hover:text-error transition-colors">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">${attemptsHtml}</div>
+              </article>
+            `;
+          }).join("");
+
+          list.querySelectorAll(".delete-inc-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-delete-id");
+              if (!window.confirm(`Delete incident ${id} from Modulas memory?`)) return;
+              try {
+                await apiCall(`/api/incidents/${encodeURIComponent(id)}`, { method: "DELETE" });
+                showToast(`Deleted ${id} from Hindsight Memory Bank.`);
+                await refreshHealth();
+                await loadMemoryBank();
+              } catch (err) {
+                showToast(`Delete failed: ${err.message}`, true);
+              }
+            });
+          });
+        } catch (err) {
+          list.innerHTML = `<div class="bg-error-container text-on-error-container rounded p-gutter-lg font-body text-body-sm">Failed to load incidents: ${esc(err.message)}</div>`;
+        }
+      }
+
+      // Runbook Updates
+      async function loadRunbooks() {
+        const list = document.getElementById("runbooks-list");
+        try {
+          const patches = await apiCall("/api/runbooks");
+          if (!patches.length) {
+            list.innerHTML = `
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-xl text-center">
+                <p class="font-body text-body-md text-on-surface-variant">No runbook patches generated yet. Log 2+ similar incidents (or repeated fix failures) and click <strong>Synthesize Runbooks</strong>.</p>
+              </div>
+            `;
+            return;
+          }
+
+          list.innerHTML = patches.map((rb) => {
+            const st = (rb.approval_status || "pending_approval").toLowerCase();
+            const statusCls = st === "approved"
+              ? "bg-secondary-container text-on-secondary-container"
+              : st === "rejected"
+              ? "bg-error-container text-on-error-container"
+              : "bg-warning-container text-on-warning-container";
+            const statusLabel = st.replace("_", " ").toUpperCase();
+
+            return `
+              <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-sm text-primary font-semibold">${esc(rb.patch_id)}</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">${esc(rb.service_or_pattern)} (${rb.incident_count} incidents)</span>
+                      <span class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm ${statusCls}">${esc(statusLabel)}</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface mt-gutter-xs">${esc(rb.rationale)}</p>
+                  </div>
+                </header>
+
+                <pre class="bg-surface-container border border-outline-variant rounded p-gutter-md font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed">${esc(rb.diff_text)}</pre>
+
+                <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <button type="button" data-rb-id="${esc(rb.patch_id)}" data-rb-action="reject" class="rb-action-btn px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-error hover:text-error transition-colors">Reject</button>
+                  <button type="button" data-rb-id="${esc(rb.patch_id)}" data-rb-action="approve" class="rb-action-btn px-gutter-md py-gutter-xs rounded border border-secondary bg-secondary text-on-secondary font-label text-label-md hover:opacity-90 transition-opacity">Approve Patch</button>
+                </footer>
+              </article>
+            `;
+          }).join("");
+
+          list.querySelectorAll(".rb-action-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-rb-id");
+              const action = btn.getAttribute("data-rb-action");
+              try {
+                await apiCall(`/api/runbooks/${encodeURIComponent(id)}/${action}`, { method: "POST" });
+                showToast(`Runbook patch ${id} ${action}d.`);
+                await refreshHealth();
+                await loadRunbooks();
+              } catch (err) {
+                showToast(`Failed to update patch: ${err.message}`, true);
+              }
+            });
+          });
+        } catch (err) {
+          list.innerHTML = `<div class="bg-error-container text-on-error-container rounded p-gutter-lg font-body text-body-sm">Failed to load runbooks: ${esc(err.message)}</div>`;
+        }
+      }
+
+      // Wire Controls
+      document.getElementById("input-multiplier").addEventListener("input", (e) => {
+        document.getElementById("multiplier-readout").textContent = `${parseFloat(e.target.value).toFixed(2).replace(/\.00$/, ".0")}x`;
+      });
+      document.getElementById("input-multiplier").addEventListener("change", () => runTriage(true));
+      document.getElementById("toggle-memory").addEventListener("change", () => runTriage(true));
+      document.getElementById("toggle-compare").addEventListener("change", () => runTriage(true));
+      document.getElementById("btn-run-triage").addEventListener("click", () => runTriage(false));
+
+      document.getElementById("sim-mult").addEventListener("input", (e) => {
+        document.getElementById("sim-mult-readout").textContent = `${parseFloat(e.target.value).toFixed(2).replace(/\.00$/, ".0")}x`;
+      });
+      document.getElementById("btn-run-alert-sim").addEventListener("click", () => runAlertSim(false));
+
+      document.getElementById("input-fleet-count").addEventListener("input", (e) => {
+        document.getElementById("fleet-count-readout").textContent = `${e.target.value} incidents`;
+      });
+      document.getElementById("btn-run-fleet").addEventListener("click", () => runFleetSimulation(false));
+
+      document.getElementById("btn-add-attempt").addEventListener("click", addAttemptRow);
+      document.getElementById("form-log-incident").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const rows = Array.from(document.querySelectorAll("#attempt-list .attempt-row"));
+        const fix_attempts = rows.map((r) => ({
+          action: r.querySelector(".att-action").value.trim(),
+          outcome: r.querySelector(".att-outcome").value,
+          time_to_apply_sec: parseFloat(r.querySelector(".att-time").value || "120"),
+          reason: r.querySelector(".att-reason").value.trim()
+        })).filter((a) => a.action && a.reason);
+
+        if (!fix_attempts.length) {
+          showToast("Please include at least one fix attempt with an action and reason.", true);
+          return;
+        }
+
+        const payload = {
+          id: document.getElementById("log-id").value.trim() || null,
+          service: document.getElementById("log-service").value.trim(),
+          alert_signature: document.getElementById("log-signature").value.trim(),
+          root_cause: document.getElementById("log-root-cause").value.trim() || "Under investigation",
+          metrics: parseMetricsInput(document.getElementById("log-metrics").value),
+          synthetic_logs: parseLines(document.getElementById("log-lines").value),
+          fix_attempts
+        };
+
+        try {
+          const saved = await apiCall("/api/incidents", { method: "POST", body: JSON.stringify(payload) });
+          showToast(`Retained incident ${saved.id} in Modulas Hindsight memory.`);
+          document.getElementById("log-id").value = "";
+          document.getElementById("log-signature").value = "";
+          document.getElementById("log-root-cause").value = "";
+          document.getElementById("log-metrics").value = "";
+          document.getElementById("log-lines").value = "";
+          document.getElementById("attempt-list").innerHTML = "";
+          addAttemptRow();
+          await refreshHealth();
+          await loadMemoryBank();
+        } catch (err) {
+          showToast(`Failed to save incident: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById("memory-search").addEventListener("input", loadMemoryBank);
+      document.getElementById("btn-refresh-memory").addEventListener("click", loadMemoryBank);
+      document.getElementById("btn-reset-memory").addEventListener("click", async () => {
+        if (!window.confirm("Clear all stored incidents and generated runbook patches? This cannot be undone.")) return;
+        try {
+          await apiCall("/api/memory/reset", { method: "POST" });
+          showToast("Cleared Hindsight Memory Bank.");
+          await refreshHealth();
+          await loadMemoryBank();
+          await loadRunbooks();
+        } catch (err) {
+          showToast(`Reset failed: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById("btn-reflect").addEventListener("click", async () => {
+        const pattern = document.getElementById("reflect-pattern").value.trim() || "*";
+        try {
+          const res = await apiCall("/api/reflect", {
+            method: "POST",
+            body: JSON.stringify({ service_or_pattern: pattern })
+          });
+          const count = (res.patches || []).length;
+          if (!count) {
+            showToast("No recurring pattern with 2+ incidents or repeated failures matched yet.", true);
+          } else {
+            showToast(`Synthesized ${count} runbook patch proposal(s).`);
+          }
+          await refreshHealth();
+          await loadRunbooks();
+        } catch (err) {
+          showToast(`Reflection failed: ${err.message}`, true);
+        }
+      });
+
+      // Boot
+      async function init() {
+        addAttemptRow();
+        await Promise.all([refreshHealth(), loadFaultProfiles()]);
+        await Promise.all([runTriage(true), runAlertSim(true), runFleetSimulation(true), loadMemoryBank(), loadRunbooks()]);
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>

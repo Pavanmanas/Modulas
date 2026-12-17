@@ -1,0 +1,75 @@
+"""Modulas — AI Infrastructure Incident Response & Simulation Agent."""
+
+from .agent import BASELINE_TROUBLESHOOTING_STEPS, IncidentResponseAgent, ModulasAgent
+from .llm import (
+    GoogleGenAIClient,
+    GroqLLMClient,
+    LLMClient,
+    NullLLMClient,
+    build_llm_client,
+    extract_or_repair_json,
+)
+from .memory import (
+    LocalHindsightBackend,
+    MemoryBackend,
+    VectorizeHindsightBackend,
+    build_memory_backend,
+    incident_tags,
+    incident_to_memory_text,
+)
+from .models import (
+    ActionableSolution,
+    Alert,
+    FailureWarning,
+    FixAttempt,
+    FleetSimulationReport,
+    FleetStepMetric,
+    Incident,
+    RankedFix,
+    RunbookPatch,
+    SimulatedFixOutcome,
+    TriageResult,
+)
+from .simulation import (
+    AI_FAULT_PROFILES,
+    AIFaultProfile,
+    build_actionable_solution,
+    generate_ai_incident,
+    list_fault_profiles,
+    run_fleet_simulation,
+)
+
+__all__ = [
+    "AI_FAULT_PROFILES",
+    "AIFaultProfile",
+    "ActionableSolution",
+    "Alert",
+    "BASELINE_TROUBLESHOOTING_STEPS",
+    "FailureWarning",
+    "FixAttempt",
+    "FleetSimulationReport",
+    "FleetStepMetric",
+    "GoogleGenAIClient",
+    "GroqLLMClient",
+    "Incident",
+    "IncidentResponseAgent",
+    "LLMClient",
+    "LocalHindsightBackend",
+    "MemoryBackend",
+    "ModulasAgent",
+    "NullLLMClient",
+    "RankedFix",
+    "RunbookPatch",
+    "SimulatedFixOutcome",
+    "TriageResult",
+    "VectorizeHindsightBackend",
+    "build_actionable_solution",
+    "build_llm_client",
+    "build_memory_backend",
+    "extract_or_repair_json",
+    "generate_ai_incident",
+    "incident_tags",
+    "incident_to_memory_text",
+    "list_fault_profiles",
+    "run_fleet_simulation",
+]
